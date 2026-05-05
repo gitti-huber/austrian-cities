@@ -13,3 +13,4 @@ wheels/
 uv.lock
 staedte_oesterreich.csv
 .vscode/settings.json
+.coverage
