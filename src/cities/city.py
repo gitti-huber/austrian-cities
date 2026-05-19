@@ -4,6 +4,7 @@ This module defines the City class using Python's dataclass.
 
 from dataclasses import dataclass
 import re
+from typing import Any
 
 
 @dataclass
@@ -16,6 +17,7 @@ class City:
     since: str
     population_2001: int | str
     population_2025: int | str
+    state: Any = None  # This will be set when the city is added to a state
 
     def __post_init__(self):
         """
@@ -28,11 +30,17 @@ class City:
         if isinstance(self.population_2025, str):
             self.population_2025 = self._to_int(self.population_2025)
 
-    def __str__(self):
+    def set_state(self, state: Any) -> None:
         """
-        Returns a string representation of the City instance.
+        Associates the city with a state.
         """
-        return f"City {self.name} has market rights since {self.since} and has a population of {self.population_2025}."
+        self.state = state
+
+    # def __str__(self):
+    #     """
+    #     Returns a string representation of the City instance.
+    #     """
+    #     return f"City {self.name} has market rights since {self.since} and has a population of {self.population_2025}."
 
     def convert_since_to_int(self):
         """
@@ -76,4 +84,7 @@ class City:
         except ValueError:
             return None
         
-
+if __name__ == "__main__":
+    city = City(name="Example City", since="15. Jhdt.", population_2001="1.000", population_2025="1.500")
+    print(city)
+    print(f"Is the city growing? {'Yes' if city.is_growing() else 'No'}")
