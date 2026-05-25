@@ -23,8 +23,8 @@ class City:
         """
         Post-initialization processing to clean up and convert attributes.
         """
-        # self.name = self.name.strip()
-        # self.since = self.since.strip() if self.since else None
+        self.name = self.name.strip()
+        self.since = self.since.strip() if self.since else None
         if isinstance(self.population_2001, str):
             self.population_2001 = self._to_int(self.population_2001)
         if isinstance(self.population_2025, str):
@@ -75,6 +75,16 @@ class City:
         """Determines if the city's population was growing since 2001."""
         return self.population_2025 > self.population_2001
 
+    def as_dict(self) -> dict:
+        """Returns a dictionary representation of the city."""
+        return {
+            "name": self.name,
+            "since": self.since,
+            "population_2001": self.population_2001,
+            "population_2025": self.population_2025,
+            "state": self.state.name if self.state else None,
+        }
+
     def _to_int(self, value: str) -> int | None:
         """
         Converts a string to an integer, handling common formatting.
@@ -83,7 +93,8 @@ class City:
             return int(value.replace(".", "").replace(" ", ""))
         except ValueError:
             return None
-        
+
+
 if __name__ == "__main__":
     city = City(name="Example City", since="15. Jhdt.", population_2001="1.000", population_2025="1.500")
     print(city)
