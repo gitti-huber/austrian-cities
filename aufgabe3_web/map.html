@@ -14,7 +14,7 @@
     <header class="site-header">
       <div>
         <p class="eyebrow">Räumliche Visualisierung</p>
-        <h1>Interaktive Karte österreichischer Städte</h1>
+        <h1>Interaktive Städtekarte Österreichs</h1>
         <p class="lead">Die Karte nutzt die in der Vorlage vorhandenen Geodaten und verbindet sie mit allen Spalten der CSV-Datei. Über Suche, Filter und Regler lassen sich die Städte gezielt eingrenzen und im Popup vollständig anzeigen.</p>
       </div>
       <nav class="site-nav" aria-label="Hauptnavigation">
@@ -38,7 +38,7 @@
             <input id="popFilter" type="range" min="0" max="300000" step="1000" value="0">
             <span id="popFilterValue" class="muted">0</span>
           </label>
-          <label>Mindestens Wachstum absolut 2001–2025
+          <label>Mindestens Wachstum absolut 2001-2025
             <input id="growthFilter" type="range" min="-20000" max="100000" step="500" value="-20000">
             <span id="growthFilterValue" class="muted">-20.000</span>
           </label>
@@ -49,18 +49,25 @@
           <button id="resetMapFilter" class="secondary-button">Zurücksetzen</button>
         </div>
         <div class="legend" style="margin-top:1rem;">
-          <span><i class="dot dot-growing"></i> wachsende Stadt</span>
-          <span><i class="dot dot-other"></i> übrige Stadt</span>
+          <span><i class="dot dot-growing"></i> Wachstum 2001-2025</span>
+          <span><i class="dot dot-other"></i> kein Wachstum 2001-2025</span>
         </div>
       </section>
 
       <section class="panel span-12 no-padding">
         <div id="map" class="map-box"></div>
       </section>
+            
+      <section class="span-12">
+        <p class="map-note">
+          Legende: Städte mit dem Wert <strong>1</strong> unter "Bezirk" sind als Statutarstädte keinem Bezirk zugeordnet.
+        </p>
+      </section>
 
       <section class="panel span-12">
         <p id="mapStatus" class="muted">Lade Daten …</p>
       </section>
+
     </main>
   </div>
 </body>
