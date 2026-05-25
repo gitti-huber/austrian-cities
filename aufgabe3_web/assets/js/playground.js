@@ -141,6 +141,15 @@ window.addEventListener("DOMContentLoaded", async () => {
   }
 
   document.getElementById("applyFilter").addEventListener("click", applyFilters);
+  document.getElementById("citySearch").addEventListener("keydown", (event) => {
+  if (event.key === "Enter") {
+    event.preventDefault();
+    applyFilters();
+  }
+});
+
+document.getElementById("stateFilter").addEventListener("change", applyFilters);
+
   document.getElementById("renderChart").addEventListener("click", renderChart);
   document.getElementById("resetFilter").addEventListener("click", resetFilters);
   document.getElementById("pop2025Range").addEventListener("input", updateRangeLabels);

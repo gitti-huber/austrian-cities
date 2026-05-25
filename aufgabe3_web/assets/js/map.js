@@ -165,6 +165,15 @@ window.addEventListener("DOMContentLoaded", async () => {
   }
 
   document.getElementById("applyMapFilter").addEventListener("click", renderMap);
+  document.getElementById("citySearch").addEventListener("keydown", (event) => {
+  if (event.key === "Enter") {
+    event.preventDefault();
+    renderMap();
+  }
+});
+
+document.getElementById("stateFilter").addEventListener("change", renderMap);
+
   document.getElementById("resetMapFilter").addEventListener("click", () => {
     document.getElementById("stateFilter").value = "";
     document.getElementById("citySearch").value = "";
