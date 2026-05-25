@@ -242,3 +242,7 @@ Die Web-Version kann lokal über einen kleinen HTTP-Server gestartet werden, zum
 
 ```bash
 uv run python -m http.server 8000
+
+## KI-Unterstützung
+
+Die Web-Oberfläche basiert auf einem mit GPT-5.4 Thinking erprompteten Entwurf, der anschließend manuell an die Anforderungen dieses Projekts angepasst und überarbeitet wurde.
