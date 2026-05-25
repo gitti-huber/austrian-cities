@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aufgabe 3 – Österreichische Städte</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script defer src="assets/js/main.js"></script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <div>
+        <p class="eyebrow">Programmierkurs · Aufgabe 3</p>
+        <h1>Österreichische Städte als Web-Dashboard</h1>
+        <p class="lead">Diese Web-Version baut auf der in Aufgabe 3 entwickelten Datenstruktur mit <code>City</code>, <code>State</code> und <code>read_states_from_csv()</code> auf. Sie zeigt die CSV-Daten als Dashboard, Karte und interaktive Analyseoberfläche.</p>
+      </div>
+      <nav class="site-nav" aria-label="Hauptnavigation">
+        <a href="index.html" aria-current="page">Start</a>
+        <a href="playground.html">Dashboard</a>
+        <a href="map.html">Karte</a>
+      </nav>
+    </header>
+
+    <main class="content-grid">
+      <section class="panel span-12">
+        <div class="section-head">
+          <h2>Projektidee</h2>
+          <p class="helper">Strukturiert, testbar und visuell nachvollziehbar</p>
+        </div>
+        <div class="two-column-text">
+          <div>
+            <p>Die Aufgabe wurde auf Basis des <code>dataclass</code>-Branches umgesetzt. Im Python-Teil werden Städte aus einer CSV in <code>City</code>-Objekte und Bundesländer in <code>State</code>-Objekte überführt. Die Funktion <code>read_states_from_csv(file_path)</code> erzeugt daraus ein Dictionary vom Typ <code>Bundesland → State</code>.</p>
+            <ul class="compact-list">
+              <li><strong>City:</strong> enthält Name, Datierungsangaben, Bevölkerungswerte 2001 und 2025 sowie Hilfsmethoden wie <code>is_growing()</code> und <code>as_dict()</code></li>
+              <li><strong>State:</strong> sammelt alle zugehörigen Städte eines Bundeslands</li>
+              <li><strong>read_states_from_csv():</strong> liest die CSV ein und baut die Datenstruktur auf</li>
+            </ul>
+          </div>
+          <div>
+            <p>Die Weboberfläche visualisiert diese Datenstruktur in drei Ansichten:</p>
+            <ul class="compact-list">
+              <li><strong>Startseite:</strong> Überblick, Kennzahlen und statische Diagramme</li>
+              <li><strong>Dashboard:</strong> interaktive Filter, Diagramme und vollständige Tabelle</li>
+              <li><strong>Karte:</strong> räumliche Darstellung mit Suche, Filtern und Reglern</li>
+            </ul>
+            <p class="footer-note">Die Darstellung orientiert sich bewusst an einem schlichten, professionellen Layout mit weißem Hintergrund, dezentem Blau und großzügiger Breite.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel span-12">
+        <h2>Kernkennzahlen</h2>
+        <div class="stats-grid" id="statCards"></div>
+      </section>
+
+      <section class="panel span-12">
+        <div class="section-head">
+          <h2>Gespeicherte Diagramme</h2>
+          <p>Die Bilder basieren auf den aufbereiteten Städtedaten und werden in der Web-Version direkt angezeigt.</p>
+        </div>
+        <div class="plot-grid">
+          <figure class="plot-card">
+            <img src="assets/img/plot_top10_popreg_2025.png" alt="Top 10 Städte nach POPREG 2025">
+            <figcaption>Top 10 Städte nach Bevölkerung 2025</figcaption>
+          </figure>
+          <figure class="plot-card">
+            <img src="assets/img/plot_top10_growth_2011_2025.png" alt="Top 10 Städte nach Wachstum 2011 bis 2025">
+            <figcaption>Top 10 Städte nach Wachstum 2011–2025</figcaption>
+          </figure>
+          <figure class="plot-card">
+            <img src="assets/img/plot_cities_per_state.png" alt="Anzahl der Städte pro Bundesland">
+            <figcaption>Anzahl der Städte pro Bundesland</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="panel span-7">
+        <h2>Umgesetzte Teile von Aufgabe 3</h2>
+        <ul class="compact-list">
+          <li>Tests für <code>City</code> und <code>State</code> ergänzt</li>
+          <li><code>City.as_dict()</code> implementiert und getestet</li>
+          <li><code>read_states_from_csv(file_path)</code> in das Paket verschoben und getestet</li>
+          <li>CSV-Daten nach Bundesland gruppierbar gemacht</li>
+          <li>Zusätzliche Web-Abfragen und Kartenfilter aufgebaut</li>
+        </ul>
+      </section>
+
+      <section class="panel span-5">
+        <h2>Direkte Wege</h2>
+        <div class="button-row">
+          <a class="primary-button" href="playground.html">Zum Dashboard</a>
+          <a class="secondary-button" href="map.html">Zur Karte</a>
+        </div>
+        <p class="helper">Im Dashboard können alle CSV-Spalten gefiltert, tabellarisch angesehen und als Diagramme ausgewertet werden. Auf der Karte werden die Städte mit Such- und Filteroptionen räumlich dargestellt.</p>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aufgabe 3 – Interaktives Dashboard</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  <script defer src="assets/js/playground.js"></script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <div>
+        <p class="eyebrow">Interaktive Analyse</p>
+        <h1>Dashboard für Städte, Wachstum und Bundesländer</h1>
+        <p class="lead">Diese Seite bündelt Filter, Diagramme und eine vollständige Tabelle aller CSV-Spalten. So lässt sich nachvollziehen, welche Informationen durch <code>read_states_from_csv()</code> und das zugrunde liegende Datenmodell zugänglich werden.</p>
+      </div>
+      <nav class="site-nav" aria-label="Hauptnavigation">
+        <a href="index.html">Start</a>
+        <a href="playground.html" aria-current="page">Dashboard</a>
+        <a href="map.html">Karte</a>
+      </nav>
+    </header>
+
+    <main class="content-grid">
+      <section class="panel span-12">
+        <h2>Filter und Regler</h2>
+        <div class="form-grid">
+          <label>Bundesland
+            <select id="stateFilter"><option value="">Alle Bundesländer</option></select>
+          </label>
+          <label>Suche nach Stadt
+            <input id="citySearch" type="text" placeholder="z. B. Graz">
+          </label>
+          <label>Mindestbevölkerung 2025
+            <input id="pop2025Range" type="range" min="0" max="300000" step="1000" value="0">
+            <span id="pop2025Value" class="muted">0</span>
+          </label>
+          <label>Mindestens Wachstum absolut 2001–2025
+            <input id="growthRange" type="range" min="-20000" max="100000" step="500" value="-20000">
+            <span id="growthValue" class="muted">-20.000</span>
+          </label>
+        </div>
+        <div class="button-row" style="margin-top:1rem;">
+          <label class="checkbox-row"><input id="onlyGrowing" type="checkbox">Nur wachsende Städte</label>
+          <button id="applyFilter" class="primary-button">Filter anwenden</button>
+          <button id="resetFilter" class="secondary-button">Zurücksetzen</button>
+        </div>
+      </section>
+
+      <section class="panel span-12">
+        <div class="section-head">
+          <h2>Interaktives Diagramm</h2>
+          <p id="resultInfo" class="helper"></p>
+        </div>
+        <div class="form-grid">
+          <label>Diagrammtyp
+            <select id="chartType">
+              <option value="bar">Balken</option>
+              <option value="line">Linie</option>
+              <option value="scatter">Punkte</option>
+            </select>
+          </label>
+          <label>Kennzahl
+            <select id="metricSelect"></select>
+          </label>
+          <label>Sortierung
+            <select id="sortSelect">
+              <option value="desc">Absteigend</option>
+              <option value="asc">Aufsteigend</option>
+            </select>
+          </label>
+          <label>Top N
+            <input id="limitInput" type="number" min="5" max="100" step="1" value="20">
+          </label>
+        </div>
+        <div class="button-row" style="margin-top:1rem;">
+          <button id="renderChart" class="primary-button">Diagramm aktualisieren</button>
+        </div>
+      </section>
+
+      <section class="panel span-12">
+        <div id="chart" class="chart-box"></div>
+      </section>
+
+      <section class="panel span-12">
+        <div class="section-head">
+          <h2>Vollständige Datentabelle</h2>
+          <p class="helper">Alle Spalten der CSV-Datei bleiben in der Web-Version sichtbar.</p>
+        </div>
+        <div class="table-wrap">
+          <table id="dataTable">
+            <thead></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
