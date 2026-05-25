@@ -173,3 +173,72 @@ Die Datei kann mit folgendem Befehl ausgeführt werden:
 
 ```bash
 uv run python query.py
+
+### 8. Zusätzliche Web-Anwendung `aufgabe3_web`
+
+Zusätzlich wurde im Branch `@ziagos/aufgabe3` ein eigener Web-Ordner mit einer interaktiven Web-Anwendung angelegt:
+
+`aufgabe3_web/`
+
+Die Web-Anwendung dient dazu, die Daten aus der CSV-Datei nicht nur im Python-Code, sondern auch visuell und interaktiv darzustellen.
+
+Die Web-Version wurde als klassische Frontend-Struktur mit HTML, CSS und JavaScript umgesetzt.
+
+Enthalten sind unter anderem:
+
+- `index.html`
+- `playground.html`
+- `map.html`
+- `assets/css/style.css`
+- `assets/js/main.js`
+- `assets/js/playground.js`
+- `assets/js/map.js`
+- JSON-Dateien mit den aufbereiteten Daten
+- GeoJSON-Datei für die Kartenvisualisierung
+- zusätzliche Bilddateien für Diagramme
+
+---
+
+#### Gestaltung
+Die Oberfläche wurde schlicht und professionell gestaltet.
+
+Umgesetzt wurden dabei:
+- weißer Hintergrund
+- dezente, nicht zu helle Blautöne für Titel und Überschriften
+- breite Inhaltsbereiche mit seitlichem Abstand
+- klare visuelle Trennung einzelner Bereiche
+- gut lesbare Tabellen, Karten- und Filterelemente
+
+---
+
+#### Inhalte und Funktionen
+Die Web-Anwendung visualisiert die Daten der österreichischen Städte auf verschiedene Weise.
+
+Dazu gehören:
+
+- Übersicht der Daten auf einer Startseite
+- interaktive Kartenansicht
+- zusätzliche Analyse- bzw. Playground-Seite
+- Suchfunktion
+- Filter nach Bundesland
+- Regler für Mindestwerte
+- Darstellung wachsender und nicht wachsender Städte
+- Popups bzw. Detailinformationen zu einzelnen Städten
+- Visualisierung der Daten aus der CSV-Datei in Tabellen- und Kartenform
+
+Auf der Kartenansicht werden Städte mit Koordinaten dargestellt.  
+Die Koordinaten sind in den verwendeten Datendateien bereits enthalten und werden für die Marker auf der Karte genutzt.
+
+Die Farbgebung der Marker dient zur Unterscheidung bestimmter Eigenschaften, zum Beispiel des Wachstums.
+
+---
+
+#### Technische Einbindung
+Die Web-Anwendung wurde im Ordner `aufgabe3_web/` in das Repository integriert und auf dem Branch `@ziagos/aufgabe3` committed.
+
+Damit gehört sie als zusätzlicher Demonstrationsteil zur Aufgabe 3.
+
+Die Web-Version kann lokal über einen kleinen HTTP-Server gestartet werden, zum Beispiel mit:
+
+```bash
+uv run python -m http.server 8000
