@@ -254,7 +254,17 @@ Zur Dokumentation der Umsetzung ist nachfolgend der Original-Output des Befehls
 
 ```text
 PS C:\Users\sandr\Documents\GitHub\cities2026> git --no-pager log --all --since="2026-05-25 00:00" --stat
-commit 5b3d89e05d3544bb18761d722c761dbadad1bb62 (HEAD -> @ziagos/aufgabe3)
+commit bbf3a76b4167c432cb729b1181a4edafbb33afde (HEAD -> @ziagos/aufgabe3)
+Author: Sandra Ziagos <sandra.ziagos@gmail.com>
+Date:   Mon May 25 21:31:35 2026 +0200
+
+    Improve web app filter interaction
+
+ aufgabe3_web/assets/js/map.js        | 9 +++++++++
+ aufgabe3_web/assets/js/playground.js | 9 +++++++++
+ 2 files changed, 18 insertions(+)
+
+commit 5b3d89e05d3544bb18761d722c761dbadad1bb62
 Author: Sandra Ziagos <sandra.ziagos@gmail.com>
 Date:   Mon May 25 20:17:42 2026 +0200
 
