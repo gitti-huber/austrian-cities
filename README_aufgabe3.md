@@ -246,3 +246,125 @@ uv run python -m http.server 8000
 ## KI-Unterstützung
 
 Die Web-Oberfläche basiert auf einem mit GPT-5.4 Thinking erprompteten Entwurf, der anschließend manuell an die Anforderungen dieses Projekts angepasst und überarbeitet wurde.
+
+## Git-Log des Entwicklungsverlaufs vom 25.05.2026
+
+Zur Dokumentation der Umsetzung ist nachfolgend der Original-Output des Befehls  
+`git --no-pager log --all --since="2026-05-25 00:00" --stat` eingefügt.
+
+```text
+PS C:\Users\sandr\Documents\GitHub\cities2026> git --no-pager log --all --since="2026-05-25 00:00" --stat
+commit 5b3d89e05d3544bb18761d722c761dbadad1bb62 (HEAD -> @ziagos/aufgabe3)
+Author: Sandra Ziagos <sandra.ziagos@gmail.com>
+Date:   Mon May 25 20:17:42 2026 +0200
+
+    Update README and refine web app index page
+
+ README_aufgabe3.md      | 6 +++++-
+ aufgabe3_web/index.html | 2 +-
+ 2 files changed, 6 insertions(+), 2 deletions(-)
+
+commit 8e8f7c47a1e3426e5a45dab752345c52c4bdac4d
+Author: Sandra Ziagos <sandra.ziagos@gmail.com>
+Date:   Mon May 25 19:54:37 2026 +0200
+
+    Refine web app styling and page content
+
+ aufgabe3_web/assets/css/style.css | 406 +++++++++++++++++++++++++++++++-------
+ aufgabe3_web/index.html           |   4 +-
+ aufgabe3_web/map.html             |  15 +-
+ aufgabe3_web/playground.html      |   8 +-
+ 4 files changed, 353 insertions(+), 80 deletions(-)
+
+commit 7fb62538aee2b31ff8314eb85b2a1392343430fa
+Author: Sandra Ziagos <sandra.ziagos@gmail.com>
+Date:   Mon May 25 18:55:06 2026 +0200
+
+    Update README for Aufgabe 3
+
+ README_aufgabe3.md | 71 +++++++++++++++++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 70 insertions(+), 1 deletion(-)
+
+commit f551732f63f23ff0e7c55d9824c471f3124495d1
+Author: Sandra Ziagos <sandra.ziagos@gmail.com>
+Date:   Mon May 25 18:43:55 2026 +0200
+
+    Add Aufgabe 3 web application files
+
+ aufgabe3_web/.nojekyll                             |    0
+ aufgabe3_web/assets/css/style.css                  |  117 +
+ .../assets/data/cities_austria_analysis.json       | 3282 +++++++++++++++++++
+ aufgabe3_web/assets/data/cities_austria_map.json   | 3285 ++++++++++++++++++++
+ aufgabe3_web/assets/data/meta.json                 |    7 +
+ aufgabe3_web/assets/geo/gemeinden_999_geo.json     | 2125 +++++++++++++
+ aufgabe3_web/assets/img/plot_cities_per_state.png  |  Bin 0 -> 55730 bytes
+ .../assets/img/plot_top10_growth_2011_2025.png     |  Bin 0 -> 64551 bytes
+ aufgabe3_web/assets/img/plot_top10_popreg_2025.png |  Bin 0 -> 57915 bytes
+ aufgabe3_web/assets/js/main.js                     |   32 +
+ aufgabe3_web/assets/js/map.js                      |  179 ++
+ aufgabe3_web/assets/js/playground.js               |  148 +
+ aufgabe3_web/index.html                            |  100 +
+ aufgabe3_web/map.html                              |   67 +
+ aufgabe3_web/playground.html                       |  102 +
+ 15 files changed, 9444 insertions(+)
+
+commit 490ad0dbd5159c4dcd10ee9ead0bf60d86751951
+Author: Sandra Ziagos <sandra.ziagos@gmail.com>
+Date:   Mon May 25 18:13:54 2026 +0200
+
+    Add documentation for Aufgabe 3
+
+ README_aufgabe3.md | 175 +++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 175 insertions(+)
+
+commit b7e685422bb59324cc264e05852cadfb5f1df76d
+Author: Sandra Ziagos <sandra.ziagos@gmail.com>
+Date:   Mon May 25 18:05:01 2026 +0200
+
+    Add query script
+
+ query.py | 76 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 76 insertions(+)
+
+commit b60ec110a9d8c16753ba478bf58a1da935f46eda
+Author: Sandra Ziagos <sandra.ziagos@gmail.com>
+Date:   Mon May 25 17:38:38 2026 +0200
+
+    Move CSV reader into package and add tests
+
+ read_from_csv.py => src/cities/read_from_csv.py | 32 ++++++++++++++-----------
+ tests/test_read_from_csv.py                     | 24 +++++++++++++++++++
+ 2 files changed, 42 insertions(+), 14 deletions(-)
+
+commit 03c2d89ac0c77c9e7ae2e574b5e80a002e828de2
+Author: Sandra Ziagos <sandra.ziagos@gmail.com>
+Date:   Mon May 25 17:28:44 2026 +0200
+
+    Update dataclass City and add State tests
+
+ src/cities/city.py  |  19 ++++++--
+ tests/test_city.py  | 127 +++++++++++++++++++++++++++++++++++-----------------
+ tests/test_state.py |  27 +++++++++++
+ 3 files changed, 128 insertions(+), 45 deletions(-)
+
+commit 9b41ec6e1203d43e57fb0f8fa4f821fb4a2d8c03 (@ziagos/aufgabe1)
+Author: Sandra Ziagos <sandra.ziagos@gmail.com>
+Date:   Mon May 25 17:11:38 2026 +0200
+
+    Add year_to_int utility with tests
+
+ src/cities/utils.py | 17 +++++++++++++++++
+ tests/test_utils.py | 24 ++++++++++++++++++++++++
+ 2 files changed, 41 insertions(+)
+
+commit 5eb5077736257556264559aca806b3432e18d51d (@ziagos/aufgabe2)
+Author: Sandra Ziagos <sandra.ziagos@gmail.com>
+Date:   Mon May 25 17:05:38 2026 +0200
+
+    Extend City with 2001 population and add is_growing
+
+ src/cities/city.py |  58 +++++++++++++++++++------------
+ tests/test_city.py | 100 +++++++++++++++++++++++++++++++----------------------
+ 2 files changed, 95 insertions(+), 63 deletions(-)
+PS C:\Users\sandr\Documents\GitHub\cities2026> (Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned) ; (& c:\Users\sandr\Documents\GitHub\cities2026\.venv\Scripts\Activate.ps1)
+(cities) PS C:\Users\sandr\Documents\GitHub\cities2026>
